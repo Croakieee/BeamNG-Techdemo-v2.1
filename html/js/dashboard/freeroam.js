@@ -34,7 +34,16 @@ function Freeroam() {
     };
 
     this.changeEnvironment = function () {
+        this.setState(this.NAVIGATION.CHANGE_ENVIRONMENT);
 
+        dashboard.changeExpandType(1);
+        dashboard.clickDashboard(3, function () {
+            dashboard.changeExpandType(0);
+            dashboard.addNav("Environment");
+            $("#content").load(function(){
+                $("#content").animate({"opacity": 1}, 250);
+            }).attr("src", "environment.html");
+        }.bind(this));
     };
 
     this.partsManager = function () {

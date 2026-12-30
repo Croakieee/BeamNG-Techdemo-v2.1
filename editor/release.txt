@@ -1,0 +1,3 @@
+NodeBeamEditor v0.34 via 
+https://github.com/RORMasa/NodeBeamEditor/releases/download/v0.34/NodeBEAM_Editor_0342.zip
+https://github.com/RORMasa/NodeBeamEditor/releases

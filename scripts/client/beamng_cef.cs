@@ -217,6 +217,23 @@ function chooseVehicle( %vehicle, %configuration, %color )
    %obj.requestReload();
 }
 
+function addVehicle( %vehicle, %configuration, %color )
+{
+   %pos = VectorAdd(ServerConnection.getCameraObject().position, "5 0 0");
+   %obj = spawnObject("BeamNGVehicle", "default_vehicle", "", "position = \"" @ %pos @ "\"; JBeam = \"" @ %vehicle @ "\"; color = \"" @ %color @ "\";", "");
+   %obj.partConfig = %configuration;
+   %obj.spawnObject();
+
+   if(%configuration !$= "")
+   {
+      %obj.lua("partmgmt.load('" @ %configuration @ "', 0, false)");
+      %obj.requestReload();
+   }
+
+   LocalClientConnection.setControlObject(%obj);
+   MissionGroup.add(%obj);
+}
+
 function getCEFOptions()
 {
    %res = "{childs:{graphics:{name:'Graphics',childs:{";

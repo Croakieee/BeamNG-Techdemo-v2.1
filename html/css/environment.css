@@ -1,0 +1,32 @@
+.sidepanel > .options {
+    margin-top: 20px;
+}
+
+.sidepanel output {
+    float: right;
+    margin-right: 15px;
+}
+
+.sidepanel input[type=range] {
+    width: 295px;
+}
+
+.sidepanel .input {
+    margin-bottom: 18px;
+}
+
+.sidepanel button {
+    padding: 6px 12px;
+    margin: 6px 4px 0 0;
+    background-color: rgba(39, 39, 39, 1);
+    border: solid 1px rgba(121, 121, 121, 1);
+    color: white;
+    font-family: 'OpenSans';
+    outline: none;
+    cursor: pointer;
+}
+
+.sidepanel button:hover {
+    background-color: #9EEB62;
+    color: rgba(90, 90, 90, 1);
+}

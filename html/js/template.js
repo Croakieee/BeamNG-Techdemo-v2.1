@@ -51,7 +51,7 @@ $(document).ready(function() {
 
     //Fix for Mouse because of chrome 34 focus bug
     $(document).mouseup(function () {
-        document.activeElement.blur()
+        if (!$(document.activeElement).is("select")) document.activeElement.blur()
     });
 
 });

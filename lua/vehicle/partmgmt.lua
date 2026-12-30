@@ -137,7 +137,8 @@ end
 
 
 local function resetConfig()
-    setConfig({})
+    M.config = {}
+    v.userPartConfig = {}
 end
 
 local function getConfig()

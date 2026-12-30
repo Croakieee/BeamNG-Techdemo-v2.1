@@ -4,7 +4,7 @@ var VehicleChooser = (function(){
     var state = 0;
 
     var mainDiv;
-    var selector, buttonarea, stepBackButton, applyButton;
+    var selector, buttonarea, stepBackButton, applyButton, addButton;
 
     var filterPanel, vehiclePanel, configurationsPanel,colorPanel;
 
@@ -59,28 +59,13 @@ var VehicleChooser = (function(){
         applyButton = $("<a>Apply</a>").appendTo(buttonarea).css({
             background: 'green'
         }).addClass('simplebutton').click(function() {
-            // get the used color
-            try{
-                setColor(colorPicker.spectrum("get", 'color'));
-            }catch(e){}
-            if(!choosen.color || choosen.color == 'InvisibleBlack' || choosen.color === ''){
-                choosen.color = defaultColor;
-            }
-            // update the "last used colors"-list
-            lastUsedColors.unshift(choosen.color);
-            lastUsedColors = _.first(_.uniq(lastUsedColors),10);
-            console.log(lastUsedColors);
-            localStorage.bngVehicleSelectorColors = JSON.stringify(lastUsedColors);
+            spawnChoosen('chooseVehicle');
+        });
 
-            // get configfilename
-            var configfile = "";
-            if(choosen.configuration !== ""){
-                configfile = vehicles[choosen.model].configs[choosen.configuration].file;
-            }
-            console.log('spawning: '+JSON.stringify(choosen));
-            beamng.sendGameEngine('chooseVehicle( "'+choosen.model+'", "'+configfile+'", "'+choosen.color+'");');
-            firstRun = false;
-            close();
+        addButton = $("<a>Add another</a>").appendTo(buttonarea).css({
+            background: 'green'
+        }).addClass('simplebutton').click(function() {
+            spawnChoosen('addVehicle');
         });
 
         $(window).keyup(function(event) {
@@ -89,6 +74,31 @@ var VehicleChooser = (function(){
             }
         });
 
+        close();
+    }
+
+    function spawnChoosen(command){
+        // get the used color
+        try{
+            setColor(colorPicker.spectrum("get", 'color'));
+        }catch(e){}
+        if(!choosen.color || choosen.color == 'InvisibleBlack' || choosen.color === ''){
+            choosen.color = defaultColor;
+        }
+        // update the "last used colors"-list
+        lastUsedColors.unshift(choosen.color);
+        lastUsedColors = _.first(_.uniq(lastUsedColors),10);
+        console.log(lastUsedColors);
+        localStorage.bngVehicleSelectorColors = JSON.stringify(lastUsedColors);
+
+        // get configfilename
+        var configfile = "";
+        if(choosen.configuration !== ""){
+            configfile = vehicles[choosen.model].configs[choosen.configuration].file;
+        }
+        console.log('spawning: '+JSON.stringify(choosen));
+        beamng.sendGameEngine(command+'( "'+choosen.model+'", "'+configfile+'", "'+choosen.color+'");');
+        firstRun = false;
         close();
     }
 

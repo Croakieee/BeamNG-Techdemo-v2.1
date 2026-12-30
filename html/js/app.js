@@ -1035,9 +1035,7 @@ var KeyManager = {
         DebugManager.nextDebug();
     },
     ku32: function(modifiers){
-        if (!actionmenu.isShown()) {
-            actionmenu.show();
-        } else {
+        if (actionmenu.isShown()) {
             actionmenu.hide();
         }
     },

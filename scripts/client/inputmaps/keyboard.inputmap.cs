@@ -73,7 +73,6 @@ function np_y(%val)
 
 
 //%mm.bindCmd(keyboard, "ctrl escape", "quit();", "" );
-%mm.bindCmd(keyboard, "escape", "", "escapeFromGame();");
 
 // some toolkit functions
 
@@ -83,7 +82,6 @@ function np_y(%val)
 %mm.bindVLuaCmd(keyboard, "n", "electrics.toggle_lights()", "");
 
 
-%mm.bindCmd(keyboard, "f1", "", "BeamNGHelpToggle();");
 
 
 %mm.bindVLuaCmd(keyboard, "alt left", "bullettime.selectPreset('<')", "");
